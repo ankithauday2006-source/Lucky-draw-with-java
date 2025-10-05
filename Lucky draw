@@ -1,0 +1,27 @@
+import java.util.*;
+
+public class LuckyDraw {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Ask for number of participants
+        System.out.print("Enter number of participants: ");
+        int n = sc.nextInt();
+
+        // Store names
+        String[] names = new String[n];
+        sc.nextLine(); // clear buffer
+
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter name of participant " + (i + 1) + ": ");
+            names[i] = sc.nextLine();
+        }
+
+        // Generate random winner
+        Random rand = new Random();
+        int winnerIndex = rand.nextInt(n);
+
+        System.out.println("\n🎉 Lucky Draw Winner is: " + names[winnerIndex] + " 🎉");
+        sc.close();
+    }
+}
